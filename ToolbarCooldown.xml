@@ -14,6 +14,7 @@
 - Single blocks: weapons, turrets, jump drives and blocks with a capacitor
 - Block groups: the circle is full when all blocks of the group are ready, damaged and switched off blocks are ignored
 - The circle is only visible while something is reloading
+- Fixed gatling guns and autocannons have no circle, the game provides no reload progress for them
 - Hand weapons, the toolbar in the G menu and the gamepad display are not changed
 - Client side only, nothing is changed on the blocks or the server</Description>
 
@@ -21,5 +22,5 @@
     <Directory>ClientPlugin</Directory>
   </SourceDirectories>
 
-  <Commit>1b4cfd212f874024961292d40e1472f88ecee81b</Commit>
+  <Commit>2562e552308ae77930ae0c571e9ae018cff5de4c</Commit>
 </PluginData>
