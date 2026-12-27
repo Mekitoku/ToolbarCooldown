@@ -19,7 +19,7 @@ namespace ToolbarCooldown
         private bool _disabled;
         private MyGuiControlToolbar _toolbar;
         private CooldownOverlay _overlay;
-        private readonly CooldownReader _reader = new CooldownReader(MaxSlots);
+        private CooldownReader _reader;
 
         public void Init(object gameInstance)
         {
@@ -70,9 +70,12 @@ namespace ToolbarCooldown
 
             _toolbar = toolbar;
             _overlay = null;
+            // The old one still knows the blocks of the last world.
+            _reader = null;
             if (toolbar == null)
                 return;
 
+            _reader = new CooldownReader(MaxSlots);
             _overlay = new CooldownOverlay(toolbar, MaxSlots, Disable);
             toolbar.Elements.Add(_overlay);
         }
@@ -89,10 +92,7 @@ namespace ToolbarCooldown
             for (int slot = 0; slot < count; slot++)
             {
                 MyToolbarItem item = shown.GetSlotItem(slot);
-                if (item == null || !item.Enabled)
-                    continue;
-
-                float progress = _reader.GetProgress(slot, item);
+                float progress = _reader.GetProgress(slot, item != null && item.Enabled ? item : null);
                 if (progress >= CooldownReader.Ready)
                     continue;
 
@@ -110,6 +110,7 @@ namespace ToolbarCooldown
         {
             _disabled = true;
             _overlay?.ResetProgress();
+            _reader = null;
             Log("Disabled because of an error: " + e);
         }
 

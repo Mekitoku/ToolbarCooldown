@@ -13,7 +13,7 @@ It shows the reload time in the toolbar as a circle that fills clockwise, like t
 - The circle is only visible while something is reloading.
 - With several guns of one type the circle can start again when the next gun is still reloading.
 - Only the toolbar of the HUD is changed, not the toolbar in the G menu and not the gamepad display.
-- Hand weapons have no circle, the game does not provide a reload progress for them.
+- Hand weapons have no circle, the game does not provide a reload progress for them. The same goes for fixed gatling guns and autocannons.
 - Client side only, nothing is changed on the blocks or the server.
 
 ## How it works

@@ -36,6 +36,10 @@ namespace ToolbarCooldown
         /// <summary>Returns the progress from 0 (just fired) to 1 (ready).</summary>
         public float GetProgress(int slot, MyToolbarItem item)
         {
+            // Blocks of an old group would keep their whole grid in memory.
+            if (!(item is MyToolbarItemTerminalGroup))
+                _groups[slot] = null;
+
             switch (item)
             {
                 case MyToolbarItemWeapon weapon:
